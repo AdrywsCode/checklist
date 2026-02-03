@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Diário • Checklist</title>
+  <meta name="description" content="Diário simples com campos do dia + checklist e salvamento por data." />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <div class="wrap">
+    <aside class="panel" role="application" aria-label="Diário do dia">
+      <header class="top">
+        <div class="hgroup">
+          <h1>Diário</h1>
+          <p class="sub">Checklist + notas rápidas do dia (salva por data).</p>
+        </div>
+        <div class="progressPill" aria-live="polite">
+          <span id="progressPercent">0%</span>
+        </div>
+      </header>
+
+      <section class="section">
+        <div class="row2">
+          <div class="field">
+            <label for="datePicker">Data</label>
+            <input id="datePicker" type="date" />
+          </div>
+
+          <div class="field">
+            <label for="wakeTime">Acordei às</label>
+            <input id="wakeTime" type="time" />
+          </div>
+        </div>
+
+        <div class="row2">
+          <div class="field">
+            <label>Humor</label>
+            <div class="chips" role="tablist" aria-label="Humor">
+              <button class="chip isActive" type="button" data-mood="produtivo" role="tab">produtivo</button>
+              <button class="chip" type="button" data-mood="ok" role="tab">ok</button>
+              <button class="chip" type="button" data-mood="cansado" role="tab">cansado</button>
+              <button class="chip" type="button" data-mood="ruim" role="tab">ruim</button>
+            </div>
+          </div>
+
+          <div class="field">
+            <label>Sono</label>
+            <div class="chips" role="tablist" aria-label="Sono">
+              <button class="chip isActive" type="button" data-sleep="bom" role="tab">bom</button>
+              <button class="chip" type="button" data-sleep="mais-ou-menos" role="tab">mais ou menos</button>
+              <button class="chip" type="button" data-sleep="ruim" role="tab">ruim</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="row2">
+          <div class="field">
+            <label for="waterLiters">Água</label>
+            <div class="inline">
+              <input id="waterLiters" type="number" min="0" max="8" step="0.5" inputmode="decimal" />
+              <span class="unit">L</span>
+              <span id="waterDrops" class="drops" aria-label="Indicador de água"></span>
+            </div>
+            <small class="hint">Dica: use 0.5 em 0.5 (ex.: 1.5).</small>
+          </div>
+
+          <div class="field">
+            <label for="hoursCode">Horas do dia</label>
+            <div class="inline">
+              <input id="hoursCode" type="number" min="0" max="24" step="0.5" inputmode="decimal" />
+              <span class="unit">h</span>
+            </div>
+            <small class="hint">Use para estudo/trabalho (opcional).</small>
+          </div>
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="sectionHead">
+          <h2>Checklist</h2>
+          <div class="meta" id="progressDetail">0 de 0</div>
+        </div>
+        <ul id="taskList" class="list" aria-label="Tarefas"></ul>
+      </section>
+
+      <footer class="foot">
+        <button id="resetDayBtn" class="btnGhost" type="button">Zerar dia</button>
+        <span class="muted">Tudo fica salvo neste dispositivo.</span>
+      </footer>
+    </aside>
+  </div>
+
+  <template id="taskItemTemplate">
+    <li class="item" data-id="">
+      <label class="check">
+        <input class="checkbox" type="checkbox" />
+        <span class="box" aria-hidden="true"></span>
+      </label>
+      <span class="text"></span>
+    </li>
+  </template>
+
+  <script src="./app.js" defer></script>
+</body>
+</html>
